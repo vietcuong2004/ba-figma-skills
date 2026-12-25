@@ -1,0 +1,181 @@
+:root {
+  --ink: #111827;
+  --body-ink: #1f2937;
+  --muted-ink: #64748b;
+  --step-accent: #5b63b7;
+  --line: #e5e7eb;
+  --card: #ffffff;
+  color-scheme: light;
+  font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--card);
+  color: var(--body-ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--card); }
+h1, h2, p { margin: 0; }
+
+.guide-dialog {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--card);
+}
+
+.usage-content {
+  display: grid;
+  gap: 16px;
+  padding: 20px 22px 24px;
+}
+
+.guide-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-brand-icon {
+  flex: 0 0 28px;
+  border-radius: 7px;
+}
+
+.guide-title-row h1 {
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.usage-intro {
+  color: var(--body-ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.guide-step {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid #eef0f5;
+}
+
+.guide-step:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.guide-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.step-num {
+  flex: 0 0 auto;
+  color: var(--step-accent);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-step-head h2 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guide-bullets {
+  margin: 0;
+  padding: 0 0 0 38px;
+  display: grid;
+  gap: 8px;
+  list-style: disc;
+  color: var(--body-ink);
+  font-size: 13.5px;
+}
+
+.guide-bullets li::marker {
+  color: var(--muted-ink);
+}
+
+.inline-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -3px;
+  padding: 2px 4px;
+  border: 1px solid #dce2ef;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.inline-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #6d5ce7;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.inline-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #e6f7ed;
+  color: #0d7a49;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.inline-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.inline-code-pill {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #f1f3f9;
+  color: #1f2937;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.usage-example {
+  padding: 12px 14px;
+  border: 1px solid #e5e9f2;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.usage-example-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.usage-example-body {
+  color: var(--body-ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+}

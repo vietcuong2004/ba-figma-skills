@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cách sử dụng FigBA</title>
+  <link rel="stylesheet" href="guide-dialog.css">
+</head>
+<body>
+  <main class="guide-dialog" role="dialog" aria-labelledby="guide-title">
+    <div class="usage-content">
+      <header class="guide-title-row">
+        <img class="guide-brand-icon" src="icons/favicon-48.png" alt="" width="28" height="28">
+        <h1 id="guide-title">Cách sử dụng FigBA</h1>
+      </header>
+
+      <p class="usage-intro">Hướng dẫn kết nối FigBA với file Figma và sử dụng trong Codex, Claude Code hoặc Antigravity.</p>
+
+      <ol class="guide-steps">
+        <li class="guide-step">
+          <div class="guide-step-head">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h2>Mở file Figma Design trong Chrome</h2>
+          </div>
+          <ul class="guide-bullets">
+            <li>Mở trình duyệt Chrome.</li>
+            <li>Truy cập Figma và mở file thiết kế (hoặc tạo file mới).</li>
+            <li>Đăng nhập bằng tài khoản có quyền chỉnh sửa file.</li>
+          </ul>
+        </li>
+
+        <li class="guide-step">
+          <div class="guide-step-head">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h2>Kết nối FigBA với file</h2>
+          </div>
+          <ul class="guide-bullets">
+            <li>Bấm vào biểu tượng FigBA <span class="inline-icon-pill"><img src="icons/favicon-32.png" alt="" width="14" height="14"></span> trên thanh công cụ Chrome.</li>
+            <li>Trong cửa sổ FigBA, bấm nút <span class="inline-btn-pill">Kết nối</span> (hoặc để FigBA tự động kết nối).</li>
+            <li>Khi thấy trạng thái <span class="inline-status-pill"><span class="inline-status-dot" aria-hidden="true"></span>Đã kết nối</span> và tên file Figma, giữ nguyên tab này mở trong suốt quá trình làm việc.</li>
+          </ul>
+        </li>
+
+        <li class="guide-step">
+          <div class="guide-step-head">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h2>Sao chép URL rồi dán vào chat AI</h2>
+          </div>
+          <ul class="guide-bullets">
+            <li>Trên thanh địa chỉ của Chrome, sao chép toàn bộ URL của file Figma (ví dụ: <code class="inline-code-pill">https://www.figma.com/design/...</code>).</li>
+            <li>Dán URL vào ô chat của Codex (kể cả tiện ích Codex trong VS Code), Antigravity hoặc Claude Code.</li>
+          </ul>
+        </li>
+
+        <li class="guide-step">
+          <div class="guide-step-head">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h2>Gọi skill và gửi yêu cầu</h2>
+          </div>
+          <ul class="guide-bullets">
+            <li>Trong Codex, chọn skill <code class="inline-code-pill">$ba-figma-prototype</code>. Hoặc trong Antigravity/Claude Code, dùng lệnh <code class="inline-code-pill">/ba-figma-prototype</code>.</li>
+            <li>Viết yêu cầu mô tả rõ nội dung cần thực hiện, kèm URL đã sao chép.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="usage-example">
+        <strong class="usage-example-label">Ví dụ yêu cầu</strong>
+        <p class="usage-example-body">Vẽ màn hình Hello World trong &lt;URL file Figma&gt;, có ô nhập tên và nút Gửi lời chào.</p>
+      </div>
+    </div>
+  </main>
+  <script src="guide-dialog.js"></script>
+</body>
+</html>

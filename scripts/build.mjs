@@ -69,7 +69,16 @@ const webConfig = {
   }],
 };
 mkdirSync("dist/chrome-extension", { recursive: true });
-for (const filename of ["manifest.json", "background.js", "popup.html", "popup.css", "popup.js"]) {
+for (const filename of [
+  "manifest.json",
+  "background.js",
+  "popup.html",
+  "popup.css",
+  "popup.js",
+  "guide-dialog.html",
+  "guide-dialog.css",
+  "guide-dialog.js",
+]) {
   copyFileSync(`chrome-extension/${filename}`, `dist/chrome-extension/${filename}`);
 }
 cpSync("chrome-extension/icons", "dist/chrome-extension/icons", { recursive: true });

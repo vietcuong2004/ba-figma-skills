@@ -13,13 +13,20 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { width: 352px; margin: 0; }
+body { width: 352px; margin: 0; background: var(--paper); }
 h1, h2, p { margin: 0; }
 
 .bridge-popup {
   display: grid;
   gap: 16px;
   padding: 18px;
+}
+
+.intro-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .brand {
@@ -37,6 +44,46 @@ h1, h2, p { margin: 0; }
 }
 
 .brand-tagline { color: var(--muted-ink); font-size: 13px; }
+
+.help-button {
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid #c9d8f4;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #17356b10;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.help-button:hover {
+  background: #eaf2ff;
+  border-color: var(--blue);
+}
+
+.help-button:active {
+  transform: scale(0.94);
+}
+
+.help-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.help-button[aria-expanded="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
 
 .intro-detail {
   margin-top: 8px;
@@ -154,13 +201,10 @@ h1, h2, p { margin: 0; }
 
 @keyframes connecting { to { transform: rotate(1turn); } }
 
-.status-card, .usage-guide {
+.status-card {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
-}
-
-.status-card {
   display: grid;
   gap: 12px;
   padding: 14px 16px;
@@ -241,49 +285,8 @@ h1, h2, p { margin: 0; }
 .copy-symbol::before { top: 0; left: 0; opacity: .5; }
 .copy-symbol::after { right: 0; bottom: 0; background: var(--paper); }
 
-.usage-guide summary {
-  padding: 12px 16px;
-  border-radius: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.usage-guide summary::marker { color: var(--blue); }
-.usage-guide summary:hover { background: var(--paper); }
-.usage-guide summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-.usage-content {
-  display: grid;
-  gap: 10px;
-  padding: 0 16px 14px;
-  color: var(--muted-ink);
-  font-size: 13px;
-}
-
-.usage-content ol {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-  padding-inline-start: 19px;
-}
-
-.usage-content li::marker { color: var(--blue); font-weight: 700; }
-.usage-content strong { color: var(--ink); }
-.usage-content li p, .usage-example p { margin-top: 2px; }
-
-.usage-content code {
-  color: var(--ink);
-  font-size: .94em;
-  overflow-wrap: anywhere;
-}
-
-.usage-example {
-  border-radius: 9px;
-  padding: 8px 10px;
-  background: #eef3ff;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .power-disc { transition: none; }
+  .power-disc,
+  .help-button { transition: none; }
   [data-connection="connecting"] .power-disc::before { animation: none; }
 }

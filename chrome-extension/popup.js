@@ -7,8 +7,30 @@ const toggleLabel = document.getElementById("toggle-label");
 const copy = document.getElementById("copy");
 const copyLabel = document.getElementById("copy-label");
 const connectionHelp = document.getElementById("connection-help");
+const guideToggle = document.getElementById("guide-toggle");
 const copyAction = "Sao chép thông tin lỗi";
 let copyReset;
+
+function syncGuideButton(open) {
+  guideToggle.setAttribute("aria-expanded", String(open));
+  guideToggle.setAttribute("aria-label", open ? "Đóng hướng dẫn sử dụng" : "Mở hướng dẫn sử dụng");
+}
+
+guideToggle.addEventListener("click", async () => {
+  const result = await chrome.runtime.sendMessage({
+    type: "toggle-guide-dialog",
+    anchor: {
+      left: window.screenX,
+      top: window.screenY,
+      width: window.outerWidth,
+    },
+  }).catch(() => null);
+  if (result?.ok) syncGuideButton(Boolean(result.open));
+});
+
+void chrome.runtime.sendMessage({ type: "guide-dialog-status" })
+  .then(result => { if (result?.ok) syncGuideButton(Boolean(result.open)); })
+  .catch(() => {});
 
 const labels = {
   idle: { status: "Chưa kết nối", action: "Kết nối" },
@@ -38,9 +60,11 @@ function renderConnection(state, message, pending = false) {
 }
 
 async function initialize() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab?.id === undefined) throw new Error("Chrome chưa có tab đang mở.");
-  const target = { tabId: tab.id };
+  const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (activeTab?.id === undefined) throw new Error("Chrome chưa có tab đang mở.");
+  const resolved = await chrome.runtime.sendMessage({ type: "resolve-tab", tabId: activeTab.id }).catch(() => null);
+  const targetTabId = resolved?.ok && Number.isInteger(resolved.tabId) ? resolved.tabId : activeTab.id;
+  const target = { tabId: targetTabId };
   let connectionError = "";
   let toggling = false;
 
@@ -51,7 +75,9 @@ async function initialize() {
     ]);
     const prefix = `${extensionName} – `;
     const detail = title === extensionName ? "" : title.startsWith(prefix) ? title.slice(prefix.length) : title;
-    const defaultMessage = "Mở file Figma Design rồi bấm Kết nối.";
+    const defaultMessage = resolved?.isFigmaTab
+      ? "Đã phát hiện tab Figma Design. Bấm Kết nối nếu chưa tự kết nối."
+      : "Mở file Figma Design rồi bấm Kết nối.";
     if (connectionError || badge === "!") {
       renderConnection("error", connectionError || detail, toggling);
     } else if (detail.startsWith("Connected to ")) {
@@ -71,7 +97,7 @@ async function initialize() {
     toggle.disabled = true;
     connectionError = "";
     try {
-      const result = await chrome.runtime.sendMessage({ type: "toggle-connection", tabId: tab.id });
+      const result = await chrome.runtime.sendMessage({ type: "toggle-connection", tabId: targetTabId });
       if (!result?.ok) throw new Error(result?.message || "Không nhận được phản hồi từ tiện ích.");
     } catch (error) {
       connectionError = error.message;

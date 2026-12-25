@@ -59,7 +59,16 @@ let paused = 0;
 const deletedIn = new Set<string>();
 
 export function installDiagramLive(): () => void {
-  const onPageChange = () => attach(figma.currentPage);
+  const onPageChange = () => {
+    try {
+      attach(figma.currentPage);
+    } catch {
+      // Plugin context may have closed; ignore stale event.
+      watched = null;
+      queue.clear();
+      deletedIn.clear();
+    }
+  };
   figma.on("currentpagechange", onPageChange);
   attach(figma.currentPage);
   return () => {
@@ -112,40 +121,47 @@ export function liveIsPaused(): boolean {
 }
 
 function onNodeChange(event: NodeChangeEvent): void {
-  const frames = new Map<string, FrameNode>();
-  const owners = new Map<string, FrameNode | null>();
-  let sweptForDeletes = false;
-  for (const change of event.nodeChanges) {
-    if (change.type === "PROPERTY_CHANGE" && !touchesGeometry(change.properties)) continue;
-    // A CREATE inside a diagram is how an undone delete comes back: the box
-    // returns where it was, so nothing reads as moved, and its arrows stayed
-    // hidden for good because this used to skip every CREATE. Queuing the
-    // owning frame lets the pass bring back the lines WE hid (only those —
-    // see unhide). Our own draws create nodes too; those arrive while the
-    // pass is paused and the frame carries its drawing mark, and a finished
-    // draw has nothing hidden and nothing moved, so its pass does nothing.
-    const node = change.type === "DELETE" ? null : (change.node as BaseNode);
-    // A change to the flow FRAME itself (moving the whole diagram, renaming
-    // it) cannot move an arrow relative to its boxes — only its descendants
-    // can. Deletes are followed up from the frame side instead, because the
-    // deleted node's parent is already gone.
-    const frame =
-      node && node.type === "FRAME" && isDiagramFrame(node) ? null : owningDiagram(node, owners);
-    if (frame) frames.set(frame.id, frame);
-    // A deleted node arrives with no parent to walk up from, so every
-    // diagram on the page — at any depth, including one inside a plain
-    // frame — is re-checked; each one hides the arrows whose box has gone.
-    if (change.type === "DELETE" && !sweptForDeletes) {
-      sweptForDeletes = true;
-      for (const f of diagramFrames(figma.currentPage)) {
-        frames.set(f.id, f);
-        deletedIn.add(f.id);
+  try {
+    const frames = new Map<string, FrameNode>();
+    const owners = new Map<string, FrameNode | null>();
+    let sweptForDeletes = false;
+    for (const change of event.nodeChanges) {
+      if (change.type === "PROPERTY_CHANGE" && !touchesGeometry(change.properties)) continue;
+      // A CREATE inside a diagram is how an undone delete comes back: the box
+      // returns where it was, so nothing reads as moved, and its arrows stayed
+      // hidden for good because this used to skip every CREATE. Queuing the
+      // owning frame lets the pass bring back the lines WE hid (only those —
+      // see unhide). Our own draws create nodes too; those arrive while the
+      // pass is paused and the frame carries its drawing mark, and a finished
+      // draw has nothing hidden and nothing moved, so its pass does nothing.
+      const node = change.type === "DELETE" ? null : (change.node as BaseNode);
+      // A change to the flow FRAME itself (moving the whole diagram, renaming
+      // it) cannot move an arrow relative to its boxes — only its descendants
+      // can. Deletes are followed up from the frame side instead, because the
+      // deleted node's parent is already gone.
+      const frame =
+        node && node.type === "FRAME" && isDiagramFrame(node) ? null : owningDiagram(node, owners);
+      if (frame) frames.set(frame.id, frame);
+      // A deleted node arrives with no parent to walk up from, so every
+      // diagram on the page — at any depth, including one inside a plain
+      // frame — is re-checked; each one hides the arrows whose box has gone.
+      if (change.type === "DELETE" && !sweptForDeletes) {
+        sweptForDeletes = true;
+        for (const f of diagramFrames(figma.currentPage)) {
+          frames.set(f.id, f);
+          deletedIn.add(f.id);
+        }
       }
     }
+    if (!frames.size) return;
+    frames.forEach((frame) => queue.set(frame.id, frame));
+    void drain();
+  } catch {
+    // Ignore stale nodechange events if the plugin context has closed.
+    watched = null;
+    queue.clear();
+    deletedIn.clear();
   }
-  if (!frames.size) return;
-  frames.forEach((frame) => queue.set(frame.id, frame));
-  void drain();
 }
 
 /**

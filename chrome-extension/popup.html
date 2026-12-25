@@ -9,12 +9,22 @@
 <body data-connection="checking">
   <main class="bridge-popup">
     <header class="intro">
-      <div class="brand">
-        <img id="brand-icon" src="icons/favicon-off-128.png" alt="" width="46" height="46">
-        <div>
-          <h1>FigBA</h1>
-          <p class="brand-tagline" lang="en">Figma for Business Analysts.</p>
+      <div class="intro-top">
+        <div class="brand">
+          <img id="brand-icon" src="icons/favicon-off-128.png" alt="" width="46" height="46">
+          <div>
+            <h1>FigBA</h1>
+            <p class="brand-tagline" lang="en">Figma for Business Analysts.</p>
+          </div>
         </div>
+        <button
+          id="guide-toggle"
+          class="help-button"
+          type="button"
+          aria-expanded="false"
+          aria-label="Mở hướng dẫn sử dụng"
+          title="Cách sử dụng FigBA"
+        >?</button>
       </div>
       <p class="intro-detail">Kết nối tab Figma Design với Codex, Claude Code hoặc Antigravity để trợ lý có thể đọc, vẽ và chỉnh sửa thiết kế.</p>
     </header>
@@ -39,35 +49,6 @@
         </button>
       </div>
     </section>
-
-    <details class="usage-guide" open>
-      <summary>Cách sử dụng FigBA</summary>
-      <div class="usage-content">
-        <p>Cài bộ <code>ba-figma-skills</code> và cấu hình MCP <code>ba-figma</code> trong trợ lý AI bạn dùng.</p>
-        <ol>
-          <li>
-            <strong>Mở file Figma Design trong Chrome</strong>
-            <p>Tạo file mới hoặc mở file cần làm việc. Dùng tài khoản có quyền chỉnh sửa nếu bạn muốn vẽ.</p>
-          </li>
-          <li>
-            <strong>Kết nối FigBA với file</strong>
-            <p>Ngay trong tab file, mở FigBA và bấm <b>Kết nối</b>. Khi thấy <b>Đã kết nối</b>, giữ tab đó mở trong lúc trợ lý làm việc.</p>
-          </li>
-          <li>
-            <strong>Sao chép URL rồi dán vào chat AI</strong>
-            <p>Sao chép toàn bộ URL từ thanh địa chỉ Chrome. Dán vào ô chat của Codex (kể cả tiện ích Codex trong VS Code), Antigravity hoặc Claude Code.</p>
-          </li>
-          <li>
-            <strong>Gọi skill và gửi yêu cầu</strong>
-            <p>Chọn <code>$ba-figma-prototype</code> trong Codex hoặc dùng <code>/ba-figma-prototype</code> trong Antigravity và Claude Code. Viết yêu cầu cùng URL đã sao chép.</p>
-          </li>
-        </ol>
-        <div class="usage-example">
-          <strong>Ví dụ yêu cầu</strong>
-          <p>Vẽ màn hình Hello World trong &lt;URL file Figma&gt;, có ô nhập tên và nút Gửi lời chào.</p>
-        </div>
-      </div>
-    </details>
   </main>
   <script src="popup.js"></script>
 </body>
