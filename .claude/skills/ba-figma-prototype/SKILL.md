@@ -9,9 +9,9 @@ user-invocable: true
 
 ## Connect and identify the file
 
-- Use Figma's official remote MCP for Chrome and other browsers. Discover `whoami`, `get_metadata`, `get_design_context`, `get_screenshot` and `use_figma`. Verify authorization with `whoami` when it is available.
+- Use Figma's official remote MCP for Chrome and other browsers. Discover `whoami`, `get_metadata`, `get_design_context`, `get_screenshot` and `use_figma` by their tool descriptions and use the identifiers exposed by your client. The Figma plugin may prefix their names. Verify authorization with `whoami` when it is available.
 - Use the Figma Design URL from the user or the active task. Resolve the intended page or frame with a read. A selection link identifies the node to inspect. A file link by itself may require a page name or node ID. If the connection is missing, follow [Figma's remote setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) and have the user authorize access in the browser.
-- Before calling `use_figma`, load Figma's `figma-use` skill. For visible design changes also load `figma-generate-design` and pass the skill names as required by the tool. Use the native Figma Plugin API. Set the resolved page in each call and reuse any session ID Figma supplies as documented by the tool.
+- Before calling `use_figma`, load Figma's `figma-use` skill. For visible design changes also load `figma-generate-design`. Find both in your Figma plugin if the client prefixes their names, and pass the skill names as required by the tool. Use the native Figma Plugin API. Set the resolved page in each call and reuse any session ID Figma supplies as documented by the tool.
 - Read the relevant source and design system. Reuse components, styles, variables, content images and fonts available to the Figma account.
 
 If the user explicitly asks for the desktop workflow, discover `figma_status`, `figma_docs`, `figma_read` and `figma_write` from BA Figma. An unknown `pluginConnected` result can be checked with a small read. Use the file and page reported by the plugin, pass `file` and `page` when there are multiple channels, and read `figma_docs(section: "api")` before writing with the BA Figma proxy.

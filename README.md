@@ -6,24 +6,27 @@ Phiên bản BA Figma hiện tại do **Vuong Viet Cuong** đóng góp và duy t
 
 ## Bắt đầu với Figma Web
 
-Chạy hai lệnh sau từ thư mục gốc của repo để cài thư viện, build công cụ tính bố cục sơ đồ và cài các skill cho Codex.
+Chạy `npm ci` từ thư mục gốc của repo để cài thư viện và build công cụ tính bố cục sơ đồ. Sau đó chạy lệnh tương ứng với ứng dụng bạn dùng.
 
 ```sh
 npm ci
-node scripts/install-figma-web-skills.mjs
 ```
 
-`npm ci` chạy bước build qua script `prepare`. Trình cài lưu skill vào `~/.codex/skills` theo mặc định. Bạn có thể truyền đường dẫn thư mục khác làm đối số nếu cần.
+| Ứng dụng | Lệnh cài bộ skill BA Figma | Thư mục mặc định |
+| --- | --- | --- |
+| Codex | `node scripts/install-figma-web-skills.mjs` | `~/.codex/skills` |
+| Claude Code | `node scripts/install-figma-web-skills.mjs --client claude` | `~/.claude/skills` |
+| Google Antigravity | `node scripts/install-figma-web-skills.mjs --client antigravity` | `~/.gemini/config/skills` |
 
-1. **Kết nối Figma với Codex.** Trong ứng dụng Codex, bật tích hợp Figma và cấp quyền OAuth. Nếu dùng Codex CLI, chạy `codex mcp add figma --url https://mcp.figma.com/mcp`. File `.mcp.json` trong repo khai báo cùng endpoint cho các ứng dụng đọc được cấu hình này.
-2. **Cài skill chính thức của Figma nếu bạn khai báo MCP thủ công.** Skill `figma-use` hướng dẫn thao tác qua Plugin API, còn `figma-generate-design` hướng dẫn dựng giao diện từ hệ thống thiết kế. Hai skill này đi kèm tích hợp Figma chính thức ở những ứng dụng hỗ trợ.
-3. **Mở file Figma trong Chrome và gửi liên kết cho trợ lý.** Sao chép URL của file hoặc dùng **Copy link to selection** để chỉ rõ frame cần chỉnh. Sau đó chọn skill và mô tả kết quả mong muốn.
+Tiếp theo, cài tích hợp **Figma chính thức** và cấp quyền OAuth trong từng ứng dụng. Trong Codex, mở **Plugins** và chọn Figma. Với Claude Code, chạy `claude plugin install figma@claude-plugins-official`, rồi mở `/plugin` để đăng nhập. Trong Antigravity, tìm **Figma** ở **Marketplace** và chọn **Authenticate** cho máy chủ Figma sau khi cài. [Hướng dẫn cho từng ứng dụng](docs/INSTALL.md#figma-web-chrome)
+
+Mở file Figma trong Chrome, sao chép URL hoặc dùng **Copy link to selection** để chỉ rõ frame cần chỉnh. Sau đó gửi link cho trợ lý cùng tên skill và kết quả mong muốn.
 
 Việc tạo hoặc chỉnh sửa layer qua `use_figma` yêu cầu gói Figma có hỗ trợ tính năng này và quyền chỉnh sửa file đích. [Hướng dẫn cài đặt](docs/INSTALL.md#figma-web-chrome) · [Điều kiện ghi lên canvas của Figma](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)
 
 ## Danh sách skill và prompt mẫu
 
-Trong Codex, gõ `$` rồi chọn tên skill. Bạn có thể sao chép prompt ở cột cuối và thay `<link Figma>` bằng liên kết file đích. Nếu đã có đặc tả, wireframe hoặc sơ đồ hiện có, hãy đính kèm để trợ lý dùng đúng thông tin nghiệp vụ.
+Trong Codex, gõ `$` rồi chọn tên skill. Trong Claude Code và Antigravity, dùng cú pháp `/ba-figma-…`, ví dụ `/ba-figma-prototype`. Khi sao chép prompt ở cột cuối, đổi `$` thành `/` nếu dùng hai ứng dụng này và thay `<link Figma>` bằng liên kết file đích. Đính kèm đặc tả, wireframe hoặc sơ đồ nếu đã có.
 
 | Tên skill | Dùng để làm gì | Prompt mẫu |
 | --- | --- | --- |
@@ -35,7 +38,7 @@ Trong Codex, gõ `$` rồi chọn tên skill. Bạn có thể sao chép prompt �
 | [`ba-figma-erd`](.claude/skills/ba-figma-erd/SKILL.md) | Vẽ mô hình dữ liệu gồm thực thể, thuộc tính, khóa chính, khóa ngoại và bội số quan hệ. Skill giúp rà bảng thiếu khóa, liên kết thiếu trường tham chiếu và quan hệ nhiều-nhiều cần làm rõ. | `$ba-figma-erd Trong <link Figma>, vẽ ERD cho Khách hàng, Đơn đặt vé, Vé và Thanh toán từ schema đính kèm. Thể hiện PK, FK và bội số từng quan hệ. Đánh dấu những quan hệ mà schema chưa xác định.` |
 | [`ba-figma-sitemap`](.claude/skills/ba-figma-sitemap/SKILL.md) | Vẽ cây cấu trúc thông tin để cho thấy **trang nào thuộc mục nào**. Skill phân biệt trang, mục nhóm và hộp thoại, đồng thời giúp phát hiện trang thiếu vị trí trong cây hoặc cây điều hướng quá sâu. | `$ba-figma-sitemap Trong <link Figma>, vẽ cây trang cho website đặt vé gồm Trang chủ, Lịch chiếu, Chi tiết phim, Đặt vé và Vé của tôi. Tách hộp thoại Chọn ghế khỏi các trang độc lập và ghi rõ mục cha của từng trang.` |
 
-Xem [hướng dẫn cài skill](.claude/skills/README.md) nếu bạn dùng ứng dụng khác Codex.
+Xem [hướng dẫn cài skill](.claude/skills/README.md) để chọn thư mục cài theo từng workspace.
 
 <a name="diagram-skills"></a>
 

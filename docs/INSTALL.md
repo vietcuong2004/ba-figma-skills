@@ -6,22 +6,25 @@
 
 ## Figma web (Chrome)
 
-For Figma Design in Chrome, connect your MCP client to `https://mcp.figma.com/mcp`. The project `.mcp.json` registers this endpoint in clients that read that file, such as Claude Code. In the Codex app, install Figma from **Plugins** and choose **Allow access**. In the Codex CLI, register it with:
+Use Figma's remote MCP at `https://mcp.figma.com/mcp` when editing designs in the browser. From the root of this checkout, run `npm ci` to build the local diagram planner. Then install the BA Figma skills for your client.
 
-```sh
-codex mcp add figma --url https://mcp.figma.com/mcp
-```
+| Client | Install command | Default skill directory |
+| --- | --- | --- |
+| Codex | `node scripts/install-figma-web-skills.mjs` | `~/.codex/skills` |
+| Claude Code | `node scripts/install-figma-web-skills.mjs --client claude` | `~/.claude/skills` |
+| Google Antigravity | `node scripts/install-figma-web-skills.mjs --client antigravity` | `~/.gemini/config/skills` |
 
-Complete authorization in the browser. If you registered the endpoint manually, install Figma's `figma-use` and `figma-generate-design` skills using [Figma's skill installation guide](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP). If moving an existing setup to web only, disable `ba-figma` in the client's MCP settings and keep Figma's remote connection enabled. Restart the client so it reloads tools and skills.
+To install into a different directory, pass its path after the client. For example, `node scripts/install-figma-web-skills.mjs --client antigravity "/path/to/project/.agents/skills"` installs into an Antigravity workspace. Claude Code reads `<project>/.claude/skills`. See the [Antigravity skill locations](https://antigravity.google/docs/skills/) and [Claude Code skill locations](https://code.claude.com/docs/en/skills).
 
-To install the BA Figma skills for Codex, run the following from this checkout. The installer updates the seven BA Figma skills in `~/.codex/skills`. It accepts a skills directory as an optional argument for a different client or location.
+### Connect Figma in each client
 
-```sh
-npm ci
-node scripts/install-figma-web-skills.mjs
-```
+- **Codex.** Open **Plugins**, install Figma and choose **Allow access**. For CLI registration, use `codex mcp add figma --url https://mcp.figma.com/mcp`.
+- **Claude Code.** Run `claude plugin install figma@claude-plugins-official`. Open `/plugin`, select the installed Figma server and authorize it. For manual registration, use `claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp` and authenticate through `/mcp`. This repo's `.mcp.json` also declares the remote endpoint at project scope. Enable one Figma connection per session. [Figma setup for Claude Code](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#claude-code)
+- **Google Antigravity.** Install **Figma** from Marketplace, or run `agy plugin install figma@antigravity-plugins-partners`. In the CLI, open `/plugin`, expand **Figma** under **Installed** and select **Sign in**. In the app, use **Authenticate** in the installed MCP servers list. In the IDE, open the agent panel's **MCP Servers** menu to manage the connection. Select the official plugin's remote tools for Figma Web if a local Figma server is also configured. [Antigravity Marketplace](https://antigravity.google/docs/marketplace/) · [MCP authentication](https://antigravity.google/docs/mcp/#authenticate-a-server)
 
-Open the design in Chrome, copy its URL (or **Copy link to selection**) and include it in the request. Verify with `whoami` and a read of the intended file. Canvas edits via `use_figma` require a supported Figma plan and edit access. Details are in [Figma's write-to-canvas documentation](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/).
+The official Figma integrations supply `figma-use` and `figma-generate-design`. For a manually registered endpoint, install them separately using [Figma's skill installation guide](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP). Start a new session after setup so the client reloads the tools and skills.
+
+Open the design in Chrome, copy its URL (or **Copy link to selection**) and include it in the request. Invoke `$ba-figma-prototype` in Codex or `/ba-figma-prototype` in Claude Code and Antigravity. Verify with `whoami`, a read of the intended file and the availability of `use_figma` in that client. Canvas edits require a supported Figma plan and edit access. [Figma's write-to-canvas documentation](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)
 
 The BA Figma diagram model checks and layout run locally without starting the desktop bridge. For example, save a BA Figma diagram spec including its `type` to `diagram.json`:
 

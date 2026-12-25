@@ -24,31 +24,22 @@ references it and carries only what is genuinely its own.
 
 ## Install
 
-For Codex and Figma web, use the [Figma web setup](../../docs/INSTALL.md#figma-web-chrome). The skills use Figma's remote MCP by file link and run the BA Figma diagram planner locally. The shared rules describe both workflows.
+Run `npm ci` from the repository root to build the local diagram planner, then select the client in the installer.
 
-Copy the whole directory into your workspace's skills folder, keeping the layout — the
-`SKILL.md` files reference `../ba-figma-diagram-rules.md` by relative path. They live under
-`.claude/skills/` in this repo, which is both their home and the folder you copy from: an
-agent working in the MCP repo itself gets them for free.
+```sh
+# Codex
+node scripts/install-figma-web-skills.mjs
 
-**Claude Code**
+# Claude Code
+node scripts/install-figma-web-skills.mjs --client claude
 
-```bash
-mkdir -p .claude/skills
-cp -R /path/to/ba-figma-mcp/.claude/skills/* .claude/skills/
+# Google Antigravity
+node scripts/install-figma-web-skills.mjs --client antigravity
 ```
 
-For every project rather than one, copy to `~/.claude/skills/` instead.
+The installer places `ba-figma-diagram-rules.md` and `ba-figma-web-local.md` next to the seven skill folders. The latter points to the built planner so the skills can run it from another project. For a workspace install, pass `<project>/.claude/skills` or `<project>/.agents/skills` after the client flag.
 
-**Anything else** — point your agent at the folder:
-
-```
-Read the .claude/skills/ folder of the ba-figma-mcp package and install the seven skills
-the way this tool expects them.
-```
-
-The desktop instructions use the server registered as `ba-figma`. The web instructions
-use the official remote Figma server, registered as `figma` in the project configuration.
+Use the [Figma web setup](../../docs/INSTALL.md#figma-web-chrome) to install and authorize the official Figma integration in your client. To use the BA Figma Desktop plugin, register its local server as `ba-figma`.
 
 ## Standalone, with a workspace bonus
 

@@ -8,7 +8,8 @@ Use this workflow by default and whenever the user works in Chrome. The connecti
 canvas calls and verification here take precedence over the desktop tool instructions below.
 
 1. Discover the official remote Figma tools (`whoami`, `get_metadata`, `get_screenshot`,
-   `use_figma`). Verify the connection with `whoami` if exposed. A Chrome tab alone does
+   `use_figma`). Use the tool identifiers shown by your client, including any prefix added by
+   the Figma plugin. Verify the connection with `whoami` if exposed. A Chrome tab alone does
    not select a target. Use the Figma Design file or selection URL the user gives you. Use
    `get_metadata` to resolve the target page, surrounding work and existing frames before
    writing. Confirm the page if the file link leaves a genuine ambiguity.
@@ -21,10 +22,12 @@ canvas calls and verification here take precedence over the desktop tool instruc
    node dist/server/index.js --plan-diagram diagram.json
    ```
    Run the commands in the BA Figma checkout, or use its absolute server path from
-   `ba-figma-web-local.md` (next to this file when installed globally). Use the
-   section matching the diagram kind. Inspect `warnings` and `stats`; resolve or
+   `ba-figma-web-local.md` (next to this file when installed). Pass that path as one quoted
+   argument to `node` in the client's terminal. Pick the documentation section for the
+   diagram kind. Inspect `warnings` and `stats`, and resolve or
    report findings before drawing.
-3. Load Figma's `figma-use` and `figma-generate-design` skills before writing. Use
+3. Load Figma's `figma-use` and `figma-generate-design` skills before writing.
+   If the client prefixes the skill names, use the names shown under the Figma plugin. Use
    `use_figma` with the file key and the native Plugin API. Set the target page in
    each call. Create editable Figma layers using the planned container dimensions,
    box/label coordinates, and vector paths from `layout`. Use the existing frame's

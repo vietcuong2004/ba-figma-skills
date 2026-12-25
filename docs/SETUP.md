@@ -180,26 +180,9 @@ That routing doesn't come from the server. It comes from **six skills** the pack
 | `/ba-figma-erd` | What do we store, and how do the pieces refer to each other? |
 | `/ba-figma-sitemap` | What pages exist, and how are they nested? |
 
-**Install them once, globally — not per project.** Skills are plain files, not part of the server. An MCP connection gives the model the tools but nothing that says *which* one answers the question in front of it, or which questions to ask before drawing. Without them you still get a picture — it's just hand-rolled, uninterviewed, and nobody reads the findings back.
+Install the skill bundle for your client after building the repository. See [§7.3](#73-install-the-diagram-skills--and-tell-the-user-they-exist) for the commands and directories. Start a new session to load the installed skills.
 
-Easiest — ask the AI, from the unzipped folder:
-
-```
-Read .claude/skills/README.md and install those skills for me, globally (~/.claude/skills/).
-```
-
-By hand (Claude Code / Claude Desktop) — copy the **whole** directory, layout intact, because each `SKILL.md` reaches `../ba-figma-diagram-rules.md` by relative path:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -R /path/to/ba-figma-mcp/.claude/skills/* ~/.claude/skills/
-```
-
-Per project instead of everywhere? Same command with `.claude/skills/` in your project. **Restart your AI tool afterwards** — `/figma-…` only appears on restart.
-
-> **Other editors** (Cursor, Codex, Antigravity) have no `.claude/skills` equivalent. Nothing is lost: point the agent at the file directly — *"read `<mcp folder>/.claude/skills/ba-figma-userflow/SKILL.md` and follow it"* — and it works the same way.
->
-> The skills expect the server registered as **`ba-figma`** (tools appear as `mcp__ba-figma__figma_diagram`). Registered under another name? Adjust the `allowed-tools` line in each `SKILL.md`.
+For this Desktop workflow, register the local MCP server as **`ba-figma`** so Claude Code can match the tool names in `allowed-tools`.
 
 Then just call one: `/ba-figma-userflow checkout, from docs/spec.md`.
 
@@ -293,7 +276,7 @@ args = []
 
 | Editor | Global config (use this) |
 |---|---|
-| Antigravity | `~/.gemini/antigravity/mcp_config.json` — under `.gemini`, **not** `.antigravity` |
+| Antigravity | `~/.gemini/config/mcp_config.json` in current versions. Open **MCP Servers → Manage MCP Servers → View raw config** to check the path in your version. |
 | Cursor | `~/.cursor/mcp.json` — **not** `<project>/.cursor/mcp.json`, which only covers one project |
 | Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` · Win: `%APPDATA%\Claude\` |
 
@@ -323,21 +306,15 @@ The printed list must still contain every server that was there before. Invalid 
 
 ## 7.3 Install the diagram skills — and tell the user they exist
 
-**Don't skip this and don't wait to be asked.** The server draws; the six skills in `.claude/skills/` decide *which* diagram answers the question, interview for what the spec never wrote down, and read the findings back. A user who never learns they exist ends up with a working MCP and hand-rolled diagrams, and blames the tool.
+From the built checkout, run the command for the user's desktop client. The installer copies the prototype skill, the six diagram skills and their shared references.
 
-**Claude Code / Claude Desktop** — copy the whole directory, global scope, layout intact (each `SKILL.md` reaches `../ba-figma-diagram-rules.md` by relative path, so a flattened copy breaks):
+| Client | Install command |
+|---|---|
+| Codex | `node scripts/install-figma-web-skills.mjs` |
+| Claude Code | `node scripts/install-figma-web-skills.mjs --client claude` |
+| Antigravity | `node scripts/install-figma-web-skills.mjs --client antigravity` |
 
-```bash
-mkdir -p "$HOME/.claude/skills"
-cp -R "$(pwd)/.claude/skills/"* "$HOME/.claude/skills/"
-ls "$HOME/.claude/skills"   # ba-figma-activity ba-figma-erd ba-figma-sequence ba-figma-sitemap ba-figma-state ba-figma-userflow ba-figma-diagram-rules.md
-```
-
-Copying is additive — it never touches the user's other skills. Two exceptions worth naming before you overwrite: a same-named `ba-figma-*` folder from an older version, and `README.md`, which lands at `~/.claude/skills/README.md` (drop it from the copy if one is already there).
-
-**Every other editor** — there is no `.claude/skills` equivalent. Don't invent one and don't copy files anywhere. Tell the user the skills live at `<folder>/.claude/skills/` and are used by pointing you at the file: *"read `…/.claude/skills/ba-figma-userflow/SKILL.md` and follow it"*.
-
-They only register as `/figma-…` after the restart in hand-over **A**.
+For other clients, use the [skill installation notes](../.claude/skills/README.md). In a new session, type `$ba-figma-userflow` in Codex or `/ba-figma-userflow` in Claude Code or Antigravity.
 
 **Then say this to the user — your own words, but don't drop the point:**
 
