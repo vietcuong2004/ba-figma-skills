@@ -124,10 +124,14 @@ export class Coordinator {
       if (await Follower.checkHealth(port)) {
         const followed = await this.tryFollowOn(port);
         if (followed) return "follower";
-        // It answers /health but its discovery file isn't visible/matching
-        // yet (it is still starting up). Back off and re-run the election.
-        await delay(250);
-        return this.elect();
+        // Give an actual peer time to publish its discovery file. A legacy
+        // Reqwise server may answer /health but use a different discovery
+        // directory. After the retry budget, scan the remaining ports.
+        if (this.electionAttempts < Coordinator.MAX_ELECTION_ATTEMPTS) {
+          await delay(250);
+          return this.elect();
+        }
+        continue;
       }
 
       // 2. Nothing (or a foreign process) here → try to become leader.
@@ -155,7 +159,7 @@ export class Coordinator {
         // The port was taken between the health check and our bind. If a
         // BA Figma peer grabbed it, re-run election so we follow it; if a
         // foreign process took it, move on to the next port.
-        if (await Follower.checkHealth(port)) {
+        if (await Follower.checkHealth(port) && this.electionAttempts < Coordinator.MAX_ELECTION_ATTEMPTS) {
           await delay(200);
           return this.elect();
         }

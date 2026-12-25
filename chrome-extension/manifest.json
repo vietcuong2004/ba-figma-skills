@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "FigBA",
+  "version": "0.3.0",
+  "description": "Figma for Business Analysts.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1nocHzl0QbmxgtvmO8S+ZdztgQr7EO1G8yyR9VnNbA7faAy7JCq4hzsTVmDsc1k92iEBclkgmSL2u0oBmD8DeCxa7+M4CqFzYd7eBH/Hn4UrqkasTnup4uVRHiWGhUl4KqY1yefrtQahdjfaKP/a1AeM2A/qDwWY6Cx8L6dsBmiRIWrpvGPIGxFyQ3a0lh8bBV00dWquVa9cHQO3nPPgX4Q5DksWMkjvxOK7008W7SoWDeAfYjcj/oI8/2vBYJI+xmJUz6dsjSEUrdJOujzkktlppjdBifrT+XrvfRnSHTPE8RoJaAhwzLPtBAVEMgn0FmxJth369oskk/Zgw8/B8wIDAQAB",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "icons": {
+    "16": "icons/favicon-16.png",
+    "32": "icons/favicon-32.png",
+    "48": "icons/favicon-48.png",
+    "128": "icons/favicon-128.png"
+  },
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "FigBA",
+    "default_icon": {
+      "16": "icons/favicon-off-16.png",
+      "24": "icons/favicon-off-24.png",
+      "32": "icons/favicon-off-32.png"
+    },
+    "default_popup": "popup.html"
+  }
+}

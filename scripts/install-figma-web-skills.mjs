@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const source = fileURLToPath(new URL("../.claude/skills/", import.meta.url));
+const source = fileURLToPath(new URL("../.agents/skills/", import.meta.url));
 const server = fileURLToPath(new URL("../dist/server/index.js", import.meta.url));
 const usage = "Usage: node scripts/install-figma-web-skills.mjs [--client codex|claude|antigravity] [skills-directory]";
 const [first, second, third, extra] = process.argv.slice(2);
@@ -46,6 +46,6 @@ for (const name of skills) {
 writeFileSync(join(destination, "ba-figma-diagram-rules.md"), readFileSync(join(source, "ba-figma-diagram-rules.md")));
 writeFileSync(
   join(destination, "ba-figma-web-local.md"),
-  `Use this server path for the offline BA Figma diagram planner and model docs.\n\n\`${server}\`\n`,
+  `Use this local stdio MCP server path for BA Figma and its offline planner.\n\n\`${server}\`\n`,
 );
 console.log(`Installed ${skills.length} BA Figma skills in ${destination}`);

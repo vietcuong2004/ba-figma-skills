@@ -58,9 +58,19 @@ let paused = 0;
  */
 const deletedIn = new Set<string>();
 
-export function installDiagramLive(): void {
+export function installDiagramLive(): () => void {
+  const onPageChange = () => attach(figma.currentPage);
+  figma.on("currentpagechange", onPageChange);
   attach(figma.currentPage);
-  figma.on("currentpagechange", () => attach(figma.currentPage));
+  return () => {
+    try { figma.off("currentpagechange", onPageChange); } catch { /* console API may lack off */ }
+    if (watched) {
+      try { watched.off("nodechange", onNodeChange); } catch { /* page gone */ }
+    }
+    watched = null;
+    queue.clear();
+    deletedIn.clear();
+  };
 }
 
 function attach(page: PageNode): void {

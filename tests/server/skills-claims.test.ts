@@ -16,7 +16,7 @@ import { DOC_SECTION_NAMES } from "../../src/server/docs-content/index.js";
  */
 
 const ROOT = join(import.meta.dirname, "../..");
-const SKILLS = join(ROOT, ".claude/skills");
+const SKILLS = join(ROOT, ".agents/skills");
 
 const skillDirs = existsSync(SKILLS)
   ? readdirSync(SKILLS, { withFileTypes: true })

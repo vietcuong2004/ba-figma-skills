@@ -87,7 +87,11 @@ const MAX_IN_FLIGHT = 1;
  * send none. Anything presenting a real http(s) origin is a web page posing
  * as the plugin — the upgrade is refused before a socket ever opens.
  */
-const TRUSTED_WS_ORIGINS = new Set(["https://www.figma.com", "https://figma.com"]);
+// The Chrome extension ID is derived from the public key in its manifest.
+const TRUSTED_WS_ORIGINS = new Set([
+  "https://www.figma.com", "https://figma.com",
+  "chrome-extension://aciookelmobejeljkcbpaipgcbingklm",
+]);
 
 /** How long a socket may sit staged (connected but no `hello`) before it is
  * terminated. A connect-and-say-nothing client is pure resource cost — the
@@ -794,7 +798,7 @@ export class Bridge {
       new OpError(
         ErrorCode.NOT_CONNECTED,
         `Figma plugin on channel "${conn.channel}" disconnected.`,
-        "Open BA Figma MCP in Figma (Plugins → Development) and wait for it to reconnect.",
+        "Open the Figma Design file in Chrome and select Connect in the FigBA extension.",
       ),
     );
     // Session bindings to this channel are kept: the window usually reconnects

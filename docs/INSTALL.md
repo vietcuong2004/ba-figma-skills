@@ -6,34 +6,26 @@
 
 ## Figma web (Chrome)
 
-Use Figma's remote MCP at `https://mcp.figma.com/mcp` when editing designs in the browser. From the root of this checkout, run `npm ci` to build the local diagram planner. Then install the BA Figma skills for your client.
+Run `npm ci` in this checkout. The build creates the local MCP server and the Chrome extension in `dist/chrome-extension`.
 
-| Client | Install command | Default skill directory |
+| Client | Install skills | Register local MCP |
 | --- | --- | --- |
-| Codex | `node scripts/install-figma-web-skills.mjs` | `~/.codex/skills` |
-| Claude Code | `node scripts/install-figma-web-skills.mjs --client claude` | `~/.claude/skills` |
-| Google Antigravity | `node scripts/install-figma-web-skills.mjs --client antigravity` | `~/.gemini/config/skills` |
+| Codex | `node scripts/install-figma-web-skills.mjs --client codex` | `node scripts/install-mcp-global.mjs codex` |
+| Claude Code | `node scripts/install-figma-web-skills.mjs --client claude` | `node scripts/install-mcp-global.mjs claude` |
+| Google Antigravity | `node scripts/install-figma-web-skills.mjs --client antigravity` | `node scripts/install-mcp-global.mjs antigravity` |
 
-To install into a different directory, pass its path after the client. For example, `node scripts/install-figma-web-skills.mjs --client antigravity "/path/to/project/.agents/skills"` installs into an Antigravity workspace. Claude Code reads `<project>/.claude/skills`. See the [Antigravity skill locations](https://antigravity.google/docs/skills/) and [Claude Code skill locations](https://code.claude.com/docs/en/skills).
+To install skills into a different directory, pass the path after the client flag. The local MCP registration uses `ba-figma` with stdio and an absolute server path. The Antigravity registration merges into `~/.gemini/config/mcp_config.json`. Restart the selected client after registration. Use local tools `figma_status`, `figma_read`, `figma_write`, `figma_diagram` and `figma_docs`.
 
-### Connect Figma in each client
+1. In Chrome 116 or newer, open `chrome://extensions/`, enable Developer mode, click Load unpacked and select the built `dist/chrome-extension` directory. The build also mirrors the engine into `chrome-extension` so that directory can be loaded directly. If Chrome reports a missing `web-engine.js`, run `npm run build` and reload the extension.
+2. Open a Figma Design file and wait for the editor. Start an agent with `ba-figma` enabled.
+3. Open FigBA in the extension toolbar and select **Kết nối**. The toolbar icon changes from gray to full color when connected. Use **Ngắt kết nối** to disconnect. Reload the extension after rebuilding, then connect again.
+4. Invoke the skill and give the Figma URL. Check `figma_status` and match the file key before reading or writing. If the badge shows `!`, open the popup and select **Sao chép thông tin lỗi** to copy the message for troubleshooting.
 
-- **Codex.** Open **Plugins**, install Figma and choose **Allow access**. For CLI registration, use `codex mcp add figma --url https://mcp.figma.com/mcp`.
-- **Claude Code.** Run `claude plugin install figma@claude-plugins-official`. Open `/plugin`, select the installed Figma server and authorize it. For manual registration, use `claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp` and authenticate through `/mcp`. This repo's `.mcp.json` also declares the remote endpoint at project scope. Enable one Figma connection per session. [Figma setup for Claude Code](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#claude-code)
-- **Google Antigravity.** Install **Figma** from Marketplace, or run `agy plugin install figma@antigravity-plugins-partners`. In the CLI, open `/plugin`, expand **Figma** under **Installed** and select **Sign in**. In the app, use **Authenticate** in the installed MCP servers list. In the IDE, open the agent panel's **MCP Servers** menu to manage the connection. Select the official plugin's remote tools for Figma Web if a local Figma server is also configured. [Antigravity Marketplace](https://antigravity.google/docs/marketplace/) · [MCP authentication](https://antigravity.google/docs/mcp/#authenticate-a-server)
+If Chrome's top console has a working `figma` object and the extension reports it is unavailable, attempt a connection to load the engine. In that Figma tab's F12 Console with `top` selected, type `baFigmaRegister(figma)` and then reconnect. This registers the editor object for the current file and tab session.
 
-The official Figma integrations supply `figma-use` and `figma-generate-design`. For a manually registered endpoint, install them separately using [Figma's skill installation guide](https://help.figma.com/hc/en-us/articles/39166810751895-Figma-skills-for-MCP). Start a new session after setup so the client reloads the tools and skills.
+The extension starts on a user-selected Figma Design tab. It uses Chrome's `activeTab` and `scripting` APIs to call the documented `figma` global and opens a localhost WebSocket from the extension worker. It does not make calls to the remote Figma MCP endpoint. Some console API operations may depend on Figma's runtime and require a live compatibility check. Figma file edit permissions and feature limits still apply.
 
-Open the design in Chrome, copy its URL (or **Copy link to selection**) and include it in the request. Invoke `$ba-figma-prototype` in Codex or `/ba-figma-prototype` in Claude Code and Antigravity. Verify with `whoami`, a read of the intended file and the availability of `use_figma` in that client. Canvas edits require a supported Figma plan and edit access. [Figma's write-to-canvas documentation](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)
-
-The BA Figma diagram model checks and layout run locally without starting the desktop bridge. For example, save a BA Figma diagram spec including its `type` to `diagram.json`:
-
-```sh
-node dist/server/index.js --docs activity cheat
-node dist/server/index.js --plan-diagram diagram.json
-```
-
-The planner returns `warnings`, `stats` and `layout`. The skill uses that layout to create editable layers via Figma's remote tools. BA Figma's live edge routing, stored-model patches and automatic canvas audit belong to its desktop plugin workflow.
+To independently validate a model, use `node dist/server/index.js --plan-diagram diagram.json` with a spec including `type`.
 
 ## Figma Desktop prerequisites
 
@@ -50,7 +42,7 @@ npm install
 npm run build
 ```
 
-`npm run build` runs `scripts/build.mjs` (esbuild), which produces two artifacts:
+`npm run build` runs `scripts/build.mjs` (esbuild), which produces three artifacts. The Chrome extension is built in `dist/chrome-extension` along with these artifacts:
 
 - `dist/server/**` — the MCP server, run with `node dist/server/index.js`.
 - `plugin/code.js` — the Figma plugin's main-thread bundle (target `es2017`, IIFE), built alongside the existing `plugin/manifest.json` and `plugin/ui.html`.

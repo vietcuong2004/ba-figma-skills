@@ -1,7 +1,7 @@
 ---
 name: ba-figma-sequence
 description: Draw a UML sequence diagram on Figma — participants as columns, messages in time order, activation bars, alt/loop blocks — when the open question is what is sent between systems and what comes back. Use it for an integration or an API contract.
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__figma__whoami, mcp__figma__get_metadata, mcp__figma__get_screenshot, mcp__figma__use_figma, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
+allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
 user-invocable: true
 argument-hint: "<the exchange> [source file or @tag]"
 ---
@@ -113,7 +113,7 @@ or the answers to the questions below.
 
 ### Phase 0 — Connection
 
-Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below only for an explicitly requested desktop session.
+Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below for the connected Chrome tab.
 
 ### Phase 1 — Derive the model, and name the gaps
 

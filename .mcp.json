@@ -1,8 +1,9 @@
 {
   "mcpServers": {
-    "figma": {
-      "type": "http",
-      "url": "https://mcp.figma.com/mcp"
+    "ba-figma": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/server/index.js"]
     }
   }
 }

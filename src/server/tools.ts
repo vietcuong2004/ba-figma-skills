@@ -135,6 +135,7 @@ export async function handleStatus(ctx: ToolContext): Promise<Record<string, unk
         ? null
         : d.channels.map((c) => ({
             channel: c.channel,
+            fileKey: c.plugin.fileKey,
             fileName: c.plugin.fileName,
             pageName: c.plugin.pageName,
             queueLength: c.queueLength,
@@ -236,7 +237,7 @@ function buildHints(d: Diagnostics, apiVersionMatch: boolean | null): string[] {
     );
   } else if (!d.pluginConnected) {
     hints.push(
-      "No Figma plugin connected. Open Figma Desktop → Plugins → Development → BA Figma MCP and keep the plugin window open.",
+      "No Figma bridge connected. Open the target Figma Design file in Chrome, select Connect in FigBA, and wait for its toolbar icon to show in full color.",
     );
   } else {
     if ((d.channels?.length ?? 0) > 1 && !d.boundChannel) {

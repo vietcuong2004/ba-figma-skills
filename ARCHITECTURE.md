@@ -13,6 +13,14 @@
 
 ## Topology
 
+### Figma Web in Chrome
+
+The Chrome extension connects to the same local bridge and uses the existing operation handlers through `src/plugin/dispatch.ts`. The user activates one design tab by clicking the extension. Its worker opens a loopback WebSocket and invokes the fixed engine methods (`state`, `run`, `stop`) in that tab through Chrome's scripting API. The handshake includes the file key from the design URL and the current page. Figma's documented `figma` global supplies the Plugin API. The server validates requests and continues to serialize writes per channel.
+
+The extension is built into `dist/chrome-extension`. Its public manifest key ensures a stable extension origin that is explicitly allowed by the bridge. Navigating away from the connected design or closing the tab terminates the channel. This path uses the editor's Plugin API and the local MCP tools directly. Live compatibility depends on the APIs available to the Chrome editor session.
+
+### Original plugin transport
+
 ```
 MCP clients (N × Claude Code / Codex / Cursor — one server process each)
       │ stdio (MCP)

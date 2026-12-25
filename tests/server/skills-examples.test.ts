@@ -18,7 +18,7 @@ import { buildUserflow } from "../../src/shared/userflow/index.js";
  * So the examples are executable here, not decorative.
  */
 
-const SKILLS = join(import.meta.dirname, "../../.claude/skills");
+const SKILLS = join(import.meta.dirname, "../../.agents/skills");
 
 /** The first fenced block under "Write it in the compact form". */
 function example(skill: string): string {

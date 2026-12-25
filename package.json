@@ -13,7 +13,7 @@
   "files": [
     "dist",
     "plugin",
-    ".claude/skills",
+    ".agents/skills",
     "README.md",
     "docs",
     "!**/*.map"

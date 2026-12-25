@@ -1,7 +1,7 @@
 ---
 name: ba-figma-state
 description: Draw a UML state machine on Figma for ONE entity — every value it can hold and every change that is allowed, with the event, guard and action on each. Reach for it whenever a spec has a status field.
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__figma__whoami, mcp__figma__get_metadata, mcp__figma__get_screenshot, mcp__figma__use_figma, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
+allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
 user-invocable: true
 argument-hint: "<entity> [source file or @tag]"
 ---
@@ -115,7 +115,7 @@ SRS business-rules list, a DB enum), read it — but never require it.
 
 ### Phase 0 — Connection
 
-Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below only for an explicitly requested desktop session.
+Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below for the connected Chrome tab.
 
 ### Phase 1 — Derive the model, and name the gaps
 

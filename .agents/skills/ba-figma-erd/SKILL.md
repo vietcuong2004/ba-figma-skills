@@ -1,7 +1,7 @@
 ---
 name: ba-figma-erd
 description: Draw a data model on Figma — tables, columns, keys and crow's-foot cardinality — when the open question is what we store and how the pieces refer to each other. Reports the model problems that bite after a migration.
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__figma__whoami, mcp__figma__get_metadata, mcp__figma__get_screenshot, mcp__figma__use_figma, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
+allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash, mcp__ba-figma__figma_status, mcp__ba-figma__figma_docs, mcp__ba-figma__figma_read, mcp__ba-figma__figma_diagram, mcp__ba-figma__figma_write
 user-invocable: true
 argument-hint: "<the data model> [source file, schema, or @tag]"
 ---
@@ -116,7 +116,7 @@ it is the only source that is definitely true. Interview only for the parts it c
 
 ### Phase 0 — Connection
 
-Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below only for an explicitly requested desktop session.
+Follow [Figma web](../ba-figma-diagram-rules.md#figma-web) for connection, drawing and verification. Keep the model and notation rules below. Use shared rules §5 and the BA Figma canvas calls below for the connected Chrome tab.
 
 ### Phase 1 — Derive the model, and name the gaps
 

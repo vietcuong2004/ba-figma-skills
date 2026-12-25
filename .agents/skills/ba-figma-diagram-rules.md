@@ -4,48 +4,17 @@
 
 ## Figma web
 
-Use this workflow by default and whenever the user works in Chrome. The connection check,
-canvas calls and verification here take precedence over the desktop tool instructions below.
+Use the local `ba-figma` MCP tools for Figma Design in Chrome. The FigBA
+extension must be ON in the target tab. The bridge uses the Figma Plugin API in that tab.
+Use `figma_status` and the requested design URL to match the connected file key and page.
+If the correct file is absent, ask the user to connect its Chrome tab. Follow ?5 for
+connection diagnostics. When several tabs are connected, route by `channel`, `file` and
+`page`. Resolve the target with `figma_read` before drawing.
 
-1. Discover the official remote Figma tools (`whoami`, `get_metadata`, `get_screenshot`,
-   `use_figma`). Use the tool identifiers shown by your client, including any prefix added by
-   the Figma plugin. Verify the connection with `whoami` if exposed. A Chrome tab alone does
-   not select a target. Use the Figma Design file or selection URL the user gives you. Use
-   `get_metadata` to resolve the target page, surrounding work and existing frames before
-   writing. Confirm the page if the file link leaves a genuine ambiguity.
-2. Derive the same BA Figma model from the source. Keep the diagram's notation, human
-   questions and findings loop in the selected skill. Run the local planner with a JSON
-   file containing the normal single-diagram spec, including `type`. This preserves the
-   compact `text` or `mermaid` inputs and the same model checks and geometry.
-   ```sh
-   node dist/server/index.js --docs activity cheat
-   node dist/server/index.js --plan-diagram diagram.json
-   ```
-   Run the commands in the BA Figma checkout, or use its absolute server path from
-   `ba-figma-web-local.md` (next to this file when installed). Pass that path as one quoted
-   argument to `node` in the client's terminal. Pick the documentation section for the
-   diagram kind. Inspect `warnings` and `stats`, and resolve or
-   report findings before drawing.
-3. Load Figma's `figma-use` and `figma-generate-design` skills before writing.
-   If the client prefixes the skill names, use the names shown under the Figma plugin. Use
-   `use_figma` with the file key and the native Plugin API. Set the target page in
-   each call. Create editable Figma layers using the planned container dimensions,
-   box/label coordinates, and vector paths from `layout`. Use the existing frame's
-   position for an update or place the new frame clear of existing work. Preserve
-   existing node IDs when making targeted edits. Stay on the requested page.
-4. Return the frame and affected layer IDs, compare node and edge counts to the
-   model, and inspect `get_metadata` and `get_screenshot` for clipping, overlaps,
-   label legibility and placement. Inspect prototype targets when linking screens.
-   Use the existing diagrams and artboards to check consistency when relevant.
-
-The planner returns model findings and layout only. BA Figma's plugin-specific features
-such as live rerouting, stored-model patches, and automatic canvas audits require the
-desktop workflow below. Web edits use the normal Figma layer and prototype APIs.
-
-## BA Figma desktop plugin
-
-Use the following connection and canvas calls when the user explicitly requests the
-desktop plugin. The model and notation guidance also applies to web work.
+Use `figma_docs` for notation, `figma_diagram` for validation, drawing and updates,
+`figma_read` for reads and audits, and the BA Figma `figma_write` proxy for custom edits.
+The offline `--plan-diagram` and `--docs` commands are available from the path in
+`ba-figma-web-local.md` for model checks independently of the canvas.
 
 ## 1. You supply the model. The tool supplies the drawing.
 

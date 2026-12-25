@@ -1,6 +1,6 @@
 # Setup — BA Figma MCP
 
-For **Figma in Chrome**, use the [Figma web setup](INSTALL.md#figma-web-chrome). The steps below set up the local BA Figma plugin in Figma Desktop.
+For **Figma in Chrome**, use the [Figma web setup](INSTALL.md#figma-web-chrome) first. It covers the local MCP server, the Chrome extension and skill installation for Codex, Claude Code and Antigravity. The instructions below describe the original desktop plugin transport for existing installations.
 
 > **What you get.** Once connected, you just *talk* to your AI — "draw me a login screen" — and it **draws it for real on your Figma canvas** while you watch.
 >

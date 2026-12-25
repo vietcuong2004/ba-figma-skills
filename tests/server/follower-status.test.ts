@@ -216,6 +216,6 @@ describe("figma_status on a follower", () => {
     expect(out["pluginConnected"]).toBe(false);
     expect(out["channels"]).toEqual([]);
     // Here the "go open the plugin" advice IS correct — we measured it.
-    expect((out["hints"] as string[]).join(" ")).toContain("No Figma plugin connected");
+    expect((out["hints"] as string[]).join(" ")).toContain("No Figma bridge connected");
   });
 });

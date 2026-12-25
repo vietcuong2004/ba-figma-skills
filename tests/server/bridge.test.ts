@@ -756,11 +756,11 @@ describe("bridge /health + /rpc", () => {
 });
 
 describe("bridge hardening", () => {
-  it("refuses WS upgrades presenting a browser http(s) Origin (CSWSH)", async () => {
+  it.each(["https://evil.example", "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"])("refuses WS upgrades from untrusted origin %s", async (origin) => {
     const { port } = await newBridge();
     await expect(
       new Promise<void>((resolve, reject) => {
-        const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin: "https://evil.example" });
+        const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin });
         ws.once("open", () => {
           ws.close();
           resolve();
@@ -770,9 +770,9 @@ describe("bridge hardening", () => {
     ).rejects.toThrow();
   });
 
-  it("accepts the Figma plugin's opaque origin (Origin: null)", async () => {
+  it.each(["null", "chrome-extension://aciookelmobejeljkcbpaipgcbingklm"])("accepts trusted plugin origin %s", async (origin) => {
     const { bridge, port } = await newBridge();
-    const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin: "null" });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin });
     await new Promise<void>((resolve, reject) => {
       ws.once("open", () => resolve());
       ws.once("error", reject);

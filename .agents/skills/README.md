@@ -24,7 +24,7 @@ references it and carries only what is genuinely its own.
 
 ## Install
 
-Run `npm ci` from the repository root to build the local diagram planner, then select the client in the installer.
+Run `npm ci` from the repository root to build the local MCP server and Chrome extension, then select the client in the installer.
 
 ```sh
 # Codex
@@ -37,9 +37,9 @@ node scripts/install-figma-web-skills.mjs --client claude
 node scripts/install-figma-web-skills.mjs --client antigravity
 ```
 
-The installer places `ba-figma-diagram-rules.md` and `ba-figma-web-local.md` next to the seven skill folders. The latter points to the built planner so the skills can run it from another project. For a workspace install, pass `<project>/.claude/skills` or `<project>/.agents/skills` after the client flag.
+The installer places `ba-figma-diagram-rules.md` and `ba-figma-web-local.md` next to the seven skill folders. The latter points to the built server so the skills can run it from another project. For a workspace install, pass `<project>/.claude/skills` or `<project>/.agents/skills` after the client flag.
 
-Use the [Figma web setup](../../docs/INSTALL.md#figma-web-chrome) to install and authorize the official Figma integration in your client. To use the BA Figma Desktop plugin, register its local server as `ba-figma`.
+Follow the [Figma web setup](../../docs/INSTALL.md#figma-web-chrome) to register the local `ba-figma` server and load the Chrome extension. Click the extension on the target design tab to connect.
 
 ## Standalone, with a workspace bonus
 

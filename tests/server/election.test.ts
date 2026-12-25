@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { mkdtemp, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { LeaderInfo } from "../../src/shared/protocol.js";
+import { PORT_RANGE, type LeaderInfo } from "../../src/shared/protocol.js";
 import { Coordinator } from "../../src/server/leader.js";
 import { Bridge } from "../../src/server/bridge.js";
 import { Follower } from "../../src/server/follower.js";
@@ -82,10 +82,19 @@ describe("multi-leader election (deferred-leader livelock regression)", () => {
 });
 
 describe("election attempt budget", () => {
+  it("uses a later port when a legacy bridge answers health without a discovery file", async () => {
+    await mkBridge(46360, "legacy-token");
+    const coordinator = mkCoord(46360);
+    expect(await coordinator.start()).toBe("leader");
+    expect(coordinator.info()?.port).toBe(46361);
+  }, 20_000);
+
   it("a failed election run does not poison later runs", async () => {
-    // A healthy BA Figma server with NO discovery file (the live orphaned-
-    // leader state): election must fail BOUNDED, not hang.
-    await mkBridge(46330, "orphan-token");
+    // No port is available and no incumbent has a discovery file. Election
+    // must still fail within its bounded retry budget.
+    for (let offset = 0; offset < PORT_RANGE; offset++) {
+      await mkBridge(46330 + offset, "orphan-token");
+    }
     const d = mkCoord(46330);
     await expect(d.start()).rejects.toThrow(/after 5 attempts/);
 
